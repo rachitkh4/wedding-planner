@@ -5,12 +5,15 @@ import { MonogramScroll } from "@/components/invitation/MonogramScroll";
 import { Celebrations } from "@/components/invitation/Celebrations";
 import { PhotoRow } from "@/components/invitation/PhotoRow";
 import { RsvpForm } from "@/components/invitation/RsvpForm";
+import { DateButton } from "@/components/invitation/DateButton";
 
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 
 export default function InvitationPage() {
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(inv.mapsQuery)}`;
   const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(inv.mapsQuery)}&z=15&output=embed`;
+
+  const calendar = { ...inv.calendar, location: `${inv.venueName}, ${inv.venueCity}` };
 
   let shlokaWord = 0;
 
@@ -51,6 +54,7 @@ export default function InvitationPage() {
           dateLong={inv.dateLong}
           venueName={inv.venueName}
           venueCity={inv.venueCity}
+          calendar={calendar}
         />
       </Card>
 
@@ -92,11 +96,12 @@ export default function InvitationPage() {
           {inv.bride}
         </p>
         <Divider />
-        <p className="iv-small rv" style={d(5)}>
-          {inv.dateLong}
-          <br />
-          {inv.venueName}, {inv.venueCity}
-        </p>
+        <div className="iv-small rv" style={d(5)}>
+          <DateButton label={inv.dateLong} {...calendar} />
+          <p>
+            {inv.venueName}, {inv.venueCity}
+          </p>
+        </div>
       </Card>
 
       {/* 5 · Celebrations */}

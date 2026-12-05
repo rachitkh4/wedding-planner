@@ -27,15 +27,17 @@ export function Celebrations({ items }: { items: Celebration[] }) {
     <>
       <div className="iv-swipe rv" style={{ "--d": 2 } as React.CSSProperties}>
         {items.map((c, i) => (
-          <button
-            key={c.name}
-            type="button"
-            className="iv-event"
-            onClick={() => setOpenIndex(i)}
-            aria-label={`${c.name}, ${c.date}, ${c.time}. Open full screen`}
-          >
-            <EventFace c={c} />
-          </button>
+          <div key={c.name} className="iv-event-slot">
+            <button
+              type="button"
+              className="iv-event"
+              onClick={() => setOpenIndex(i)}
+              aria-label={`${c.name}, ${c.date}, ${c.time}. Open full screen`}
+            >
+              <EventFace c={c} />
+            </button>
+            <Theme c={c} />
+          </div>
         ))}
       </div>
       <p className="iv-swipe-hint rv" style={{ "--d": 3 } as React.CSSProperties}>
@@ -55,6 +57,7 @@ export function Celebrations({ items }: { items: Celebration[] }) {
               ×
             </button>
             <EventFace c={open} large />
+            <Theme c={open} large />
             <div className="iv-sheet-nav">
               <button
                 type="button"
@@ -84,8 +87,9 @@ export function Celebrations({ items }: { items: Celebration[] }) {
 }
 
 function EventFace({ c, large = false }: { c: Celebration; large?: boolean }) {
+  const accent = c.theme?.colours[0].hex ?? "#c9a227";
   return (
-    <span className={`iv-event-face ${large ? "is-large" : ""}`} style={{ "--accent": c.colours[0].hex } as React.CSSProperties}>
+    <span className={`iv-event-face ${large ? "is-large" : ""}`} style={{ "--accent": accent } as React.CSSProperties}>
       <span className="iv-event-band" aria-hidden />
       <span className="iv-event-name">{c.name}</span>
       {c.hindi && <span className="iv-event-hindi">{c.hindi}</span>}
@@ -97,15 +101,22 @@ function EventFace({ c, large = false }: { c: Celebration; large?: boolean }) {
       <span className="iv-event-time">{c.time}</span>
       <span className="iv-event-row">{c.venue}</span>
       {large && <span className="iv-event-note">{c.note}</span>}
+    </span>
+  );
+}
+
+/** The dress-code colours, kept under the card so the card itself stays clean. */
+function Theme({ c, large = false }: { c: Celebration; large?: boolean }) {
+  if (!c.theme) return <span className={`iv-theme is-empty ${large ? "is-large" : ""}`} aria-hidden />;
+  return (
+    <span className={`iv-theme ${large ? "is-large" : ""}`}>
       <span className="iv-pill">
         <span>Colour theme</span>
-        {c.colours.map((d) => (
+        {c.theme.colours.map((d) => (
           <i key={d.name} style={{ background: d.hex }} title={d.name} />
         ))}
       </span>
-      {large && (
-        <span className="iv-event-colours">{c.colours.map((d) => d.name).join(" · ")}</span>
-      )}
+      <span className="iv-theme-text">{c.theme.text}</span>
     </span>
   );
 }

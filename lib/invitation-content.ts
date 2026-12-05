@@ -16,7 +16,8 @@ export type Celebration = {
   time: string;
   venue: string;
   note: string;
-  colours: [ColourDot, ColourDot, ColourDot];
+  /** Dress-code colours, shown under the card. Leave out for events without one. */
+  theme?: { text: string; colours: [ColourDot, ColourDot, ColourDot] };
 };
 
 export const invitation = {
@@ -31,6 +32,15 @@ export const invitation = {
   venueName: "Hotel Palm Pacific",
   venueCity: "Kota, Rajasthan",
   mapsQuery: "Hotel Palm Pacific, Kota, Rajasthan",
+
+  /** "Add to Google Calendar" from the date button. Times are India time (YYYYMMDDTHHMMSS). */
+  calendar: {
+    title: "Wedding of Rachit & Shefali",
+    start: "20270124T130000",
+    end: "20270124T170000",
+    details:
+      "Shubh Vivah · Phere from 1:00 PM, Bidai at 4:30 PM.\nCelebrations begin on Saturday 23rd January with Haldi at 10:00 AM.",
+  },
 
   ganesh: {
     title: "ॐ श्री गणेशाय नमः",
@@ -56,11 +66,14 @@ export const invitation = {
       time: "10:00 AM",
       venue: "Hotel Palm Pacific, Kota",
       note: "A morning of turmeric, laughter and marigolds.",
-      colours: [
-        { name: "Haldi yellow", hex: "#F2C230" },
-        { name: "Marigold", hex: "#E8892B" },
-        { name: "Ivory", hex: "#FFF4D6" },
-      ],
+      theme: {
+        text: "Pink and orange",
+        colours: [
+          { name: "Rani pink", hex: "#E0457B" },
+          { name: "Peach", hex: "#F6A04D" },
+          { name: "Orange", hex: "#EE7623" },
+        ],
+      },
     },
     {
       name: "Mayra / Bhaat",
@@ -70,11 +83,6 @@ export const invitation = {
       time: "2:30 PM",
       venue: "Hotel Palm Pacific, Kota",
       note: "The maternal family arrives with blessings and gifts.",
-      colours: [
-        { name: "Rani pink", hex: "#D6336C" },
-        { name: "Saffron", hex: "#F08C2E" },
-        { name: "Gold", hex: "#C9A227" },
-      ],
     },
     {
       name: "Sagai & Sangeet",
@@ -84,11 +92,14 @@ export const invitation = {
       time: "6:00 PM onwards",
       venue: "Hotel Palm Pacific, Kota",
       note: "Rings, then music and dancing late into the night.",
-      colours: [
-        { name: "Wine", hex: "#6D1A36" },
-        { name: "Gold", hex: "#C9A227" },
-        { name: "Midnight", hex: "#1F2433" },
-      ],
+      theme: {
+        text: "Black and gold tones",
+        colours: [
+          { name: "Black", hex: "#141414" },
+          { name: "Gold", hex: "#C9A227" },
+          { name: "Champagne", hex: "#E8D4A2" },
+        ],
+      },
     },
     {
       name: "Nikasi & Baraat",
@@ -98,25 +109,23 @@ export const invitation = {
       time: "10:00 AM",
       venue: "Hotel Palm Pacific, Kota",
       note: "The groom sets out, with the whole baraat dancing along.",
-      colours: [
-        { name: "Kesariya", hex: "#F28C28" },
-        { name: "Magenta", hex: "#C2185B" },
-        { name: "Cream", hex: "#F6E7C1" },
-      ],
     },
     {
-      name: "Shubh Vivah · Phere",
+      name: "Shubh Vivah\u00a0· Phere",
       hindi: "शुभ विवाह · फेरे",
       day: "Sunday",
       date: "24th January 2027",
       time: "1:00 PM onwards",
       venue: "Hotel Palm Pacific, Kota",
       note: "Seven rounds of the sacred fire, seven promises.",
-      colours: [
-        { name: "Sindoori red", hex: "#A4161A" },
-        { name: "Gold", hex: "#C9A227" },
-        { name: "Ivory", hex: "#FFF8E7" },
-      ],
+      theme: {
+        text: "Royal pastels, white and pink",
+        colours: [
+          { name: "Blush pink", hex: "#F4C2C2" },
+          { name: "White", hex: "#FFFFFF" },
+          { name: "Lavender", hex: "#D8C8E8" },
+        ],
+      },
     },
     {
       name: "Bidai",
@@ -126,11 +135,6 @@ export const invitation = {
       time: "4:30 PM",
       venue: "Hotel Palm Pacific, Kota",
       note: "A tearful, joyful farewell as Shefali sets out.",
-      colours: [
-        { name: "Peach", hex: "#F4C2A1" },
-        { name: "Sage", hex: "#B5C99A" },
-        { name: "Ivory", hex: "#FFF8E7" },
-      ],
     },
   ] satisfies Celebration[],
 

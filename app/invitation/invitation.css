@@ -206,6 +206,7 @@ html:has(.iv-root) {
   animation: ivBob 3.2s ease-in-out infinite;
 }
 .iv-scroll.is-open .iv-scroll-tap { animation: none; cursor: default; }
+.iv-scroll-tap:focus-visible { outline: 2px solid var(--iv-gold); outline-offset: 2cqi; border-radius: 2cqi; }
 
 /* The two paper rolls with gold end caps. */
 .iv-rod {
@@ -327,6 +328,66 @@ html:has(.iv-root) {
   color: var(--iv-ink-soft);
   animation: ivPulse 2.4s ease-in-out infinite;
 }
+.iv-scroll.is-open .iv-hint { animation: ivFade 0.8s ease 1.8s both; }
+
+/* Date button and its "Add to Google Calendar" chip */
+.iv-date { display: flex; flex-direction: column; align-items: center; gap: 2cqi; }
+.iv-date-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4cqi;
+  padding: 0.6cqi 0;
+  border: 0;
+  border-bottom: 0.3cqi dashed var(--iv-gold);
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.iv-date-icon { width: 1.1em; height: 1.1em; color: var(--iv-gold); flex-shrink: 0; }
+.iv-cal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6cqi;
+  padding: 1.8cqi 4cqi;
+  border-radius: 99px;
+  background: var(--iv-ink);
+  box-shadow: 0 0 0 0.4cqi var(--iv-paper), 0 0 0 0.7cqi var(--iv-gold), 0 1.4cqi 2.6cqi rgb(63 74 31 / 0.3);
+  font-family: var(--iv-font-text), serif;
+  font-size: 4cqi;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.03em;
+  color: var(--iv-paper);
+  text-decoration: none;
+  white-space: nowrap;
+  animation: ivChip 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.iv-cal-chip svg { width: 1.2em; height: 1.2em; color: var(--iv-gold-light); }
+
+/* Petal shower when the scroll opens (portalled to <body>) */
+.iv-petals {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  pointer-events: none;
+}
+.iv-petal {
+  position: absolute;
+  top: calc(var(--size) * -1.2);
+  width: var(--size);
+  height: var(--size);
+  animation: ivFall var(--dur) cubic-bezier(0.35, 0.1, 0.6, 1) var(--delay) both;
+}
+.iv-petal-inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: ivFlutter calc(var(--dur) / 3) ease-in-out var(--delay) infinite alternate;
+  filter: drop-shadow(0 2px 2px rgb(60 10 20 / 0.18));
+}
+.iv-petal svg { width: 100%; height: 100%; display: block; }
 
 /* ---------- 3 · Blessings ---------- */
 
@@ -349,9 +410,16 @@ html:has(.iv-root) {
 .iv-swipe::-webkit-scrollbar { display: none; }
 .iv-swipe-hint { font-size: 4cqi; font-style: italic; color: var(--iv-ink-soft); }
 
-.iv-event {
+.iv-event-slot {
   flex: 0 0 62cqi;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.6cqi;
   scroll-snap-align: center;
+}
+.iv-event {
+  width: 100%;
   border: 0;
   padding: 0;
   background: none;
@@ -370,7 +438,7 @@ html:has(.iv-root) {
   align-items: center;
   gap: 2cqi;
   height: 100%;
-  min-height: 92cqi;
+  min-height: 80cqi;
   padding: 9cqi 5cqi 6cqi;
   border-radius: 3cqi;
   background:
@@ -394,8 +462,21 @@ html:has(.iv-root) {
 .iv-event-row { font-size: 4cqi; line-height: 1.35; color: var(--iv-ink); }
 .iv-event-row b { display: block; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 3.3cqi; color: var(--iv-ink-soft); }
 .iv-event-time { font-size: 5cqi; font-weight: 700; color: var(--iv-ink); }
+/* Colour theme, shown under the card */
+.iv-theme {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2cqi;
+  min-height: 11cqi;
+}
+.iv-theme-text {
+  font-size: 3.8cqi;
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--iv-ink-soft);
+}
 .iv-pill {
-  margin-top: auto;
   display: inline-flex;
   align-items: center;
   gap: 1.2cqi;
@@ -430,15 +511,19 @@ html:has(.iv-root) {
 }
 .iv-sheet-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3cqi;
   width: min(calc(100vw - 20px), calc((100svh - 20px) * 9 / 16), 460px);
   aspect-ratio: 9 / 16;
   container-type: inline-size;
   animation: ivPop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 .iv-event-face.is-large {
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   gap: 3.4cqi;
-  padding: 18cqi 9cqi 22cqi;
+  padding: 14cqi 9cqi 10cqi;
   justify-content: center;
 }
 .is-large .iv-event-band { height: 4cqi; }
@@ -447,10 +532,12 @@ html:has(.iv-root) {
 .is-large .iv-event-row { font-size: 5.6cqi; }
 .is-large .iv-event-row b { font-size: 4.4cqi; }
 .is-large .iv-event-time { font-size: 8cqi; }
-.is-large .iv-pill { margin-top: 4cqi; font-size: 4.6cqi; padding: 2.2cqi 4cqi; gap: 2cqi; }
-.is-large .iv-pill i { width: 5.6cqi; height: 5.6cqi; }
+.iv-theme.is-large { min-height: 0; gap: 1.6cqi; }
+.iv-theme.is-large.is-empty { display: none; }
+.is-large .iv-pill { font-size: 4.4cqi; padding: 2cqi 4cqi; gap: 2cqi; }
+.is-large .iv-pill i { width: 5.4cqi; height: 5.4cqi; }
+.is-large .iv-theme-text { font-size: 4.8cqi; color: var(--iv-gold-light); }
 .iv-event-note { font-size: 5.2cqi; font-style: italic; line-height: 1.4; color: var(--iv-ink-soft); }
-.iv-event-colours { font-size: 4cqi; color: var(--iv-ink-soft); }
 .iv-sheet-close {
   position: absolute;
   z-index: 2;
@@ -467,16 +554,12 @@ html:has(.iv-root) {
   cursor: pointer;
 }
 .iv-sheet-nav {
-  position: absolute;
-  bottom: 7cqi;
-  left: 0;
-  right: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6cqi;
   font-size: 4.4cqi;
-  color: var(--iv-ink-soft);
+  color: var(--iv-gold-light);
 }
 .iv-sheet-nav button {
   width: 11cqi;
@@ -609,6 +692,18 @@ html:has(.iv-root) {
 @keyframes ivPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
 @keyframes ivFlicker { 0%, 100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.08, 0.94) rotate(2deg); } }
 @keyframes ivFade { from { opacity: 0; } }
+@keyframes ivChip { from { opacity: 0; transform: translateY(-1.5cqi) scale(0.9); } }
+@keyframes ivFall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+  25% { transform: translate3d(calc(var(--sway) * 0.6), 27svh, 0) rotate(calc(var(--spin) * 0.25)); }
+  50% { transform: translate3d(calc(var(--sway) * -0.4), 55svh, 0) rotate(calc(var(--spin) * 0.5)); }
+  75% { transform: translate3d(var(--sway), 82svh, 0) rotate(calc(var(--spin) * 0.75)); opacity: 1; }
+  100% { transform: translate3d(calc(var(--sway) * 0.2), 108svh, 0) rotate(var(--spin)); opacity: 0.6; }
+}
+@keyframes ivFlutter {
+  from { transform: rotateX(0deg) rotateY(0deg) scaleX(1); }
+  to { transform: rotateX(55deg) rotateY(35deg) scaleX(0.75); }
+}
 @keyframes ivPop { from { opacity: 0; transform: scale(0.92); } }
 
 @media (prefers-reduced-motion: reduce) {

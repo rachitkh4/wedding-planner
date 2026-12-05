@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Divider } from "./Reveal";
+import { DateButton } from "./DateButton";
+import { PetalShower, PETAL_LIFETIME } from "./PetalShower";
 
 type Props = {
   monogram: readonly [string, string];
@@ -10,25 +12,44 @@ type Props = {
   dateLong: string;
   venueName: string;
   venueCity: string;
+  calendar: { title: string; start: string; end: string; details: string; location: string };
 };
 
-/** A rolled paper scroll sealed with the monogram; tapping unrolls it. */
-export function MonogramScroll({ monogram, groom, bride, dateLong, venueName, venueCity }: Props) {
+/** A rolled paper scroll sealed with the monogram; tapping unrolls it and showers petals. */
+export function MonogramScroll({ monogram, groom, bride, dateLong, venueName, venueCity, calendar }: Props) {
   const [open, setOpen] = useState(false);
+  const [petals, setPetals] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  function unroll() {
+    if (open) return;
+    setOpen(true);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setPetals(true);
+    timer.current = window.setTimeout(() => setPetals(false), PETAL_LIFETIME + 300);
+  }
 
   return (
     <div className={`iv-scroll ${open ? "is-open" : ""}`}>
-      <button
-        type="button"
+      {/* A div, not a <button>: once open, the paper holds the date button. */}
+      <div
         className="iv-scroll-tap"
-        onClick={() => setOpen(true)}
-        aria-expanded={open}
-        aria-label={open ? "Invitation opened" : "Tap to open the invitation"}
-        disabled={open}
+        onClick={unroll}
+        onKeyDown={(e) => {
+          if (!open && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            unroll();
+          }
+        }}
+        role={open ? undefined : "button"}
+        tabIndex={open ? undefined : 0}
+        aria-label={open ? undefined : "Tap to open the invitation"}
       >
         <span className="iv-rod iv-rod-top" aria-hidden />
 
-        <span className="iv-scroll-paper">
+        <span className="iv-scroll-paper" inert={!open}>
           <span className="iv-scroll-inner">
             <span className="iv-scroll-kicker">Wedding Invitation</span>
             <Divider />
@@ -36,7 +57,7 @@ export function MonogramScroll({ monogram, groom, bride, dateLong, venueName, ve
             <span className="iv-scroll-amp">&amp;</span>
             <span className="iv-scroll-name">{bride}</span>
             <Divider />
-            <span className="iv-scroll-date">{dateLong}</span>
+            <DateButton label={dateLong} className="iv-scroll-date" {...calendar} />
             <span className="iv-scroll-venue">
               {venueName}
               <br />
@@ -53,11 +74,13 @@ export function MonogramScroll({ monogram, groom, bride, dateLong, venueName, ve
           <i />
           <span>{monogram[1]}</span>
         </span>
-      </button>
+      </div>
 
       <p className="iv-hint" aria-hidden>
-        {open ? "" : "Tap the scroll to open"}
+        {open ? "Tap the date to save it to your calendar" : "Tap the scroll to open"}
       </p>
+
+      {petals && <PetalShower />}
     </div>
   );
 }
