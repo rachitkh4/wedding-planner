@@ -15,6 +15,7 @@ import {
   BedDouble,
   Megaphone,
   BookHeart,
+  MailOpen,
 } from "lucide-react";
 
 export type NavItem = {
@@ -33,6 +34,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/shopping", label: "Shopping", icon: ShoppingBag },
   { href: "/itinerary", label: "Itinerary", icon: CalendarDays },
   { href: "/guest-app", label: "Guest App", icon: Smartphone },
+  { href: "/invitation-rsvps", label: "Card RSVPs", icon: MailOpen },
   { href: "/arrivals", label: "Arrivals", icon: Plane },
   { href: "/stay", label: "Stay", icon: BedDouble },
   { href: "/announcements", label: "Announcements", icon: Megaphone },

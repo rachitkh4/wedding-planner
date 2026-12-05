@@ -402,3 +402,18 @@ model Blessing {
 
   @@index([createdAt])
 }
+
+// RSVPs from the printed-card invitation at /invitation. No login: one row per
+// phone number, so a guest who answers again updates their earlier reply.
+model InvitationRsvp {
+  id         String   @id @default(cuid())
+  name       String
+  phone      String   @unique // E.164
+  attending  Boolean
+  partySize  Int      @default(1) // includes the person answering
+  otherNames String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([createdAt])
+}
